@@ -1,5 +1,6 @@
 # Lance tout le projet en une commande : docker compose up --build
 # Front : http://localhost:5173   API : http://localhost:3000   Base : localhost:5432
+# Adminer (interface de la base) : http://localhost:8080
 
 services:
   db:
@@ -50,6 +51,16 @@ services:
       - /app/node_modules
     depends_on:
       - api
+
+  # Interface web pour consulter et modifier la base : http://localhost:8080
+  adminer:
+    image: adminer:4
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
 
 volumes:
   db-data:

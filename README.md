@@ -25,7 +25,10 @@ docker compose up --build
 |---|---|
 | Application (front) | http://localhost:5173 |
 | API | http://localhost:3000/api/health |
+| Adminer (interface de la base) | http://localhost:8080 |
 | PostgreSQL | `localhost:5432` (utilisateur / mot de passe / base : `emargement`) |
+
+Pour se connecter dans Adminer : Système **PostgreSQL**, Serveur **db**, Utilisateur **emargement**, Mot de passe **emargement**, Base **emargement**.
 
 Le code est monté dans les conteneurs : toute modification est prise en compte sans relancer Docker.
 
