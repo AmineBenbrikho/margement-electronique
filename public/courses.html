@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes cours - Émargement</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Barre du haut : identité du formateur et déconnexion -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="brand-name">Émargement</span>
+        <span class="badge-role">Formateur</span>
+      </div>
+      <div class="topbar-user">
+        <span class="user-name">Claire Martin</span>
+        <!-- Deviendra actif quand l'authentification sera codée. -->
+        <button type="button" id="logout-btn" class="btn-secondary">Se déconnecter</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="courses-layout">
+      <!-- Formulaire de création d'un cours -->
+      <section class="card card-wide">
+        <h1>Créer un cours</h1>
+        <p class="subtitle">Renseignez les informations du cours pour votre classe.</p>
+
+        <form id="course-form">
+          <label for="title">Titre du cours</label>
+          <input type="text" id="title" name="title" maxlength="200" placeholder="Ex. HTML / CSS — Bases" required>
+
+          <label for="room">Salle</label>
+          <input type="text" id="room" name="room" maxlength="50" placeholder="Ex. Salle 204" required>
+
+          <label for="group-id">Classe</label>
+          <select id="group-id" name="groupId" required>
+            <option value="">Choisir une classe…</option>
+            <option value="1">Développement web</option>
+            <option value="2">Design graphique</option>
+          </select>
+
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required>
+
+          <div class="form-row">
+            <div>
+              <label for="start-time">Heure de début</label>
+              <input type="time" id="start-time" name="startTime" required>
+            </div>
+            <div>
+              <label for="end-time">Heure de fin</label>
+              <input type="time" id="end-time" name="endTime" required>
+            </div>
+          </div>
+
+          <p id="form-error" class="form-error" hidden></p>
+
+          <!-- Passera en type="submit" quand js/courses.js sera codé. -->
+          <button type="button" id="create-course-btn">Créer le cours</button>
+        </form>
+      </section>
+
+      <!-- Liste des cours du formateur -->
+      <section class="card card-wide">
+        <h2>Mes cours</h2>
+        <p class="subtitle">Sélectionnez un cours pour afficher son QR code et les présences.</p>
+
+        <!-- Affiché quand le formateur n'a encore aucun cours -->
+        <p id="empty-courses" class="empty-state" hidden>Aucun cours pour le moment. Créez votre premier cours.</p>
+
+        <!-- Exemples visuels statiques (remplacés plus tard par GET /api/courses) -->
+        <ul id="courses-list" class="courses-list">
+          <li class="course-item">
+            <div class="course-info">
+              <strong class="course-title">HTML / CSS — Bases</strong>
+              <p class="course-meta">Salle 204 · Développement web</p>
+              <p class="course-meta">15/12/2026 · 09:00 – 12:30</p>
+            </div>
+            <!-- Redirigera vers /course.html?id=<id> à l'étape 4. -->
+            <button type="button" class="btn-secondary">Ouvrir</button>
+          </li>
+
+          <li class="course-item">
+            <div class="course-info">
+              <strong class="course-title">Maquettage Figma</strong>
+              <p class="course-meta">Salle 108 · Design graphique</p>
+              <p class="course-meta">15/12/2026 · 14:00 – 17:00</p>
+            </div>
+            <!-- Redirigera vers /course.html?id=<id> à l'étape 4. -->
+            <button type="button" class="btn-secondary">Ouvrir</button>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
