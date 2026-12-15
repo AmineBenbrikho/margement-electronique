@@ -29,6 +29,10 @@ Remplacer la feuille de présence papier d'un centre de formation : elle se perd
 - Noms dans le code en anglais ; commentaires et textes affichés en français.
 - Requêtes SQL toujours paramétrées (`$1`). Textes des utilisateurs affichés avec `textContent`.
 
+## Design et navigation
+
+Projet pour l'école **IPSSI** : s'inspirer de https://ecole-ipssi.com/. Bleu `#150ED2`, fond clair, texte bleu nuit `#0A121F`, vert citron `#BBFF34` seulement sur fond sombre. Navigation simple : une page = une action principale, pages étudiant pensées pour le téléphone. Détails dans `IA/fonctionnalites/0-design-navigation.md`, **à lire avant de coder une page**.
+
 ## Choix techniques
 
 | Brique | Choix | Raison |
@@ -47,6 +51,12 @@ Remplacer la feuille de présence papier d'un centre de formation : elle se perd
 ## Fonctionnement prévu
 
 **Comptes** : l'inscription publique crée uniquement des étudiants, qui choisissent leur classe. Formateur et classes viennent des données de démo.
+
+**Données de départ** (`src/seed.js`) : 13 classes de l'IPSSI, salles 100 à 200, 4 formateurs et 4 étudiants inventés. Ni les classes ni les salles ne sont écrites dans les pages : elles viennent de `GET /api/groups` et `GET /api/rooms`.
+
+**Salle** : chaque cours a une salle (`courses.room_id` → `rooms`). Le QR est propre au cours, donc à sa salle.
+
+**Une seule signature** : scan → page de signature → émargé. Si l'étudiant scanne à nouveau après avoir signé, alerte « Vous avez déjà signé votre présence. » Le QR reste valable pour les autres étudiants.
 
 **QR anti-fraude**
 1. Le QR contient `BASE_URL/scan/:courseId/:token`.
@@ -68,7 +78,7 @@ Limite assumée : un QR transmis en direct dans les 30 à 60 secondes passe enco
 Le détail de chaque fonctionnalité (tables, fichiers, adresses, limites) est dans `IA/fonctionnalites/`. **Lire le fichier concerné avant de coder, et ne faire que ce qu'il demande.**
 
 - [x] **0. Mémoire** : ce fichier et `CLAUDE.md`
-- [x] **1. Socle** : Docker, Express, 4 tables, données de démo, page de connexion (visuelle), README
+- [x] **1. Socle** : Docker, Express, 5 tables, données de démo, page de connexion (visuelle), README
 - [ ] **2. Comptes** : inscription, connexion, déconnexion, protection par rôle
 - [ ] **3. Cours** : création et liste des cours du formateur
 - [ ] **4. QR code** : jeton tournant, affichage en grand, vérification au scan
@@ -82,11 +92,12 @@ Le détail de chaque fonctionnalité (tables, fichiers, adresses, limites) est d
 - Comptes : mauvais mot de passe refusé, email déjà utilisé refusé, inscription toujours en étudiant, étudiant bloqué sur les pages formateur
 - Cours : un formateur ne voit que ses cours
 - QR code : jeton expiré ou falsifié refusé
-- Signature : double signature, mauvaise classe, cours terminé et signature sans scan refusés
+- Signature : nouveau scan après signature (alerte « déjà signé »), double signature, mauvaise classe, cours terminé et signature sans scan refusés
 - Suivi : une signature déclenche bien un événement
 
 ## Bon à savoir
 
+- La table `rooms` a été ajoutée après coup : sur une ancienne base, faire `docker compose down -v` une fois (efface les données locales).
 - Base accessible depuis le PC sur `localhost:5433` (5432 était déjà pris) ; base, utilisateur et mot de passe : `emargement`. Entre conteneurs, c'est toujours `db:5432`.
 - `schema.sql` ne modifie pas une table existante : après un changement de colonne, faire `docker compose down -v` (efface les données).
 - Tests : `docker compose run --rm app npm test`.
