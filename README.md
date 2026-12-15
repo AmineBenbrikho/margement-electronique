@@ -18,7 +18,7 @@ Comptes de démo (mot de passe `demo1234`) :
 
 | Rôle | Email |
 |---|---|
-| Formateur | `formateur@demo.fr` |
+| Formateur | `formateur@demo.fr`, `karim@demo.fr`, `sophie@demo.fr`, `nicolas@demo.fr` |
 | Étudiant | `lina@demo.fr`, `hugo@demo.fr`, `sarah@demo.fr`, `tom@demo.fr` |
 
 Accès à la base avec DBeaver, pgAdmin ou une extension VS Code : hôte `localhost`, port `5433`, et `emargement` comme base, utilisateur et mot de passe.
@@ -55,7 +55,7 @@ docker compose down -v
 src/app.js        l'application Express
 src/server.js     le démarrage
 src/db.js         la connexion à la base
-src/schema.sql    les 4 tables
+src/schema.sql    les 5 tables
 src/seed.js       les données de démo
 public/           les pages et le style
 tests/            les tests
