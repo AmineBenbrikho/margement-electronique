@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes cours - Émargement IPSSI</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- En-tête commun du formateur -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="brand-name">Émargement IPSSI</span>
+      </div>
+      <div class="topbar-user">
+        <span id="trainer-name" class="user-name"></span>
+        <button type="button" id="logout-btn" class="btn-secondary">Se déconnecter</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="courses-layout">
+      <!-- Formulaire de création d'un cours -->
+      <section class="card card-wide">
+        <h1>Créer un cours</h1>
+        <p class="subtitle">Renseignez les informations du cours pour votre classe.</p>
+
+        <form id="course-form">
+          <label for="title">Titre du cours</label>
+          <input type="text" id="title" name="title" maxlength="200" placeholder="Ex. Architecture Web" required>
+
+          <label for="room-id">Salle</label>
+          <select id="room-id" name="roomId" required>
+            <option value="">Choisir une salle…</option>
+          </select>
+
+          <label for="group-id">Classe</label>
+          <select id="group-id" name="groupId" required>
+            <option value="">Choisir une classe…</option>
+          </select>
+
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required>
+
+          <div class="form-row">
+            <div>
+              <label for="start-time">Heure de début</label>
+              <input type="time" id="start-time" name="startTime" required>
+            </div>
+            <div>
+              <label for="end-time">Heure de fin</label>
+              <input type="time" id="end-time" name="endTime" required>
+            </div>
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <p id="form-success" class="form-success" role="status" hidden></p>
+
+          <button type="submit">Créer le cours</button>
+        </form>
+      </section>
+
+      <!-- Liste des cours du formateur connecté -->
+      <section class="card card-wide">
+        <h2>Mes cours</h2>
+        <p class="subtitle">Ouvrez un cours pour afficher son QR code et suivre les présences.</p>
+
+        <p id="courses-error" class="form-error" role="alert" hidden></p>
+        <p id="empty-courses" class="empty-state" hidden>Aucun cours pour le moment. Créez votre premier cours.</p>
+        <ul id="courses-list" class="courses-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/logout.js"></script>
+  <script src="/js/courses.js"></script>
+</body>
+</html>
