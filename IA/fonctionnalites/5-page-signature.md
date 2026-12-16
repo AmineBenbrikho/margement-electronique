@@ -81,9 +81,9 @@ Modifier ou annuler une signature, signer pour quelqu'un d'autre, historique des
 ## C'est fini quand
 
 - [ ] On peut signer au doigt sur un vrai téléphone
-- [ ] La ligne apparaît dans `attendances` avec le bon `course_id` et le bon `student_id`
-- [ ] Scanner à nouveau après avoir signé affiche « Vous avez déjà signé votre présence. »
-- [ ] Scanner à nouveau sans avoir signé permet toujours de signer
-- [ ] Même en contournant la page, une deuxième signature est refusée par le serveur
-- [ ] `tom@demo.fr` (autre classe) ne peut pas signer un cours de la classe de Lina
-- [ ] Signer sans avoir scanné est refusé
+- [x] La ligne apparaît dans `attendances` avec le bon `course_id` et le bon `student_id`
+- [x] Scanner à nouveau après avoir signé affiche « Vous avez déjà signé votre présence. »
+- [x] Scanner à nouveau sans avoir signé permet toujours de signer
+- [x] Même en contournant la page, une deuxième signature est refusée par le serveur
+- [x] `tom@demo.fr` (autre classe) ne peut pas signer un cours de la classe de Lina
+- [x] Signer sans avoir scanné est refusé

@@ -1,5 +1,6 @@
 const express = require('express');
 const { pool } = require('../db');
+const { notifyCourse } = require('../events');
 
 const router = express.Router();
 const PNG_PREFIX = 'data:image/png;base64,';
@@ -118,6 +119,7 @@ router.post('/', async (req, res) => {
     throw error;
   }
 
+  notifyCourse(course.id); // met à jour l'écran du formateur
   res.status(201).json({ message: 'Présence enregistrée' });
 });
 

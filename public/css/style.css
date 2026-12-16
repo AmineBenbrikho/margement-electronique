@@ -147,6 +147,59 @@ button:focus-visible {
   font-size: 1.1rem;
 }
 
+/* Le QR code à gauche, les présences à droite */
+.course-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.course-layout[hidden] {
+  display: none;
+}
+
+.attendance-count {
+  margin: 8px 0 16px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.attendance-list {
+  max-height: 60vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.attendance-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.attendance-list span:last-child {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.is-present {
+  color: var(--success);
+}
+
+.is-absent {
+  color: var(--text-light);
+}
+
+@media (max-width: 900px) {
+  .course-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* --- Page des cours (formateur) --- */
 h2 {
   margin: 0;
