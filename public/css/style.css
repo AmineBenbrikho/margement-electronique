@@ -54,6 +54,16 @@ h1 {
   color: var(--text-light);
 }
 
+a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.card-link {
+  margin: 24px 0 0;
+  text-align: center;
+}
+
 /* Formulaires */
 label {
   display: block;
@@ -68,13 +78,16 @@ label {
 }
 
 /* 16px minimum : en dessous, l'iPhone zoome quand on touche un champ */
-input {
+input,
+select {
   width: 100%;
   min-height: 48px;
   margin-bottom: 16px;
   padding: 8px 12px;
   font: inherit;
   font-size: 16px;
+  color: var(--text);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
@@ -102,6 +115,8 @@ button:disabled {
 }
 
 input:focus-visible,
+select:focus-visible,
+a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 2px;

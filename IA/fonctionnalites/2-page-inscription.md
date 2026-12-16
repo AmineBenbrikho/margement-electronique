@@ -45,6 +45,6 @@ Inscription de formateurs, email de confirmation, photo, page de profil, créati
 
 ## C'est fini quand
 
-- [ ] Un nouvel étudiant apparaît dans `users` avec le bon `group_id`
-- [ ] Son mot de passe n'est pas lisible dans la base
-- [ ] Un email déjà utilisé affiche un message clair
+- [x] Un nouvel étudiant apparaît dans `users` avec le bon `group_id`
+- [x] Son mot de passe n'est pas lisible dans la base
+- [x] Un email déjà utilisé affiche un message clair
