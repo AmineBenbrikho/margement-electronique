@@ -28,6 +28,8 @@ services:
       PORT: 3000
       DATABASE_URL: postgres://${POSTGRES_USER:-emargement}:${POSTGRES_PASSWORD:-emargement}@db:5432/emargement
       TEST_DATABASE_URL: postgres://${POSTGRES_USER:-emargement}:${POSTGRES_PASSWORD:-emargement}@db:5432/emargement_test
+      # Clé qui signe le cookie de connexion. À changer dans .env pour une mise en ligne.
+      SESSION_SECRET: ${SESSION_SECRET:-cle-de-developpement}
       SEED_DEMO: "true"
     ports:
       - "3000:3000"
