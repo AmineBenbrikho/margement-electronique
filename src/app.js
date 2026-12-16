@@ -3,6 +3,7 @@ const express = require('express');
 const cookieSession = require('cookie-session');
 const authRouter = require('./routes/auth');
 const coursesRouter = require('./routes/courses');
+const scanRouter = require('./routes/scan');
 const { requireTrainer } = require('./middleware');
 
 // L'application est séparée de server.js : les tests l'utilisent sans ouvrir de port.
@@ -24,6 +25,9 @@ app.use(
 // Les adresses de données.
 app.use('/api', authRouter);
 app.use('/api/courses', requireTrainer, coursesRouter);
+
+// L'adresse ouverte par le téléphone quand un étudiant scanne le QR code.
+app.use('/scan', scanRouter);
 
 // Les pages du dossier public/. L'adresse "/" affiche la page de connexion.
 app.use(express.static(path.join(__dirname, '../public'), { index: 'login.html' }));
