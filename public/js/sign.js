@@ -8,25 +8,17 @@ const canvas = document.querySelector('#signature-canvas');
 const signErrorEl = document.querySelector('#sign-error');
 const clearButton = document.querySelector('#clear-btn');
 const validateButton = document.querySelector('#validate-btn');
+const logoutButton = document.querySelector('#logout-btn');
 
 const ctx = canvas.getContext('2d');
 let isDrawing = false;
 let hasDrawn = false;
 
-// Affiche un message principal (info, succès ou alerte) et cache la zone de signature si demandé.
+// Affiche un message principal (info, succès ou alerte).
 function showStatus(message, variant = '') {
   signStatusEl.textContent = message;
   signStatusEl.className = variant ? `sign-message ${variant}` : 'sign-message';
   signStatusEl.hidden = false;
-}
-
-// Formate l'horaire du cours en heure locale lisible.
-function formatTimeRange(startsAt, endsAt) {
-  const start = new Date(startsAt);
-  const end = new Date(endsAt);
-  const startText = start.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-  const endText = end.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-  return `${startText} – ${endText}`;
 }
 
 // Convertit les coordonnées du pointeur vers les pixels internes du canvas.
@@ -119,8 +111,25 @@ validateButton.addEventListener('click', async () => {
   }
 });
 
-// Vérifie la connexion puis charge l'état du scan.
+// Vérifie l'état de l'URL et de la session puis charge les infos du cours.
 async function init() {
+  const params = new URLSearchParams(window.location.search);
+  const urlError = params.get('error');
+
+  // QR expiré : affiché même si l'étudiant n'est pas connecté, sans renvoyer vers la connexion.
+  if (urlError === 'expired') {
+    showStatus('Ce QR code a expiré. Scannez-le à nouveau.', 'is-error');
+    try {
+      const user = await api('/api/me');
+      if (user.role === 'student') {
+        welcomeEl.textContent = `Bonjour ${user.firstName}`;
+      }
+    } catch {
+      logoutButton.hidden = true;
+    }
+    return;
+  }
+
   try {
     const user = await api('/api/me');
     if (user.role !== 'student') {
@@ -133,21 +142,15 @@ async function init() {
     return;
   }
 
-  const params = new URLSearchParams(window.location.search);
-  const urlError = params.get('error');
   if (urlError === 'already-signed') {
     showStatus('Vous avez déjà signé votre présence.', 'is-error');
-    return;
-  }
-  if (urlError === 'expired') {
-    showStatus('Ce QR code a expiré. Scannez-le à nouveau.', 'is-error');
     return;
   }
 
   try {
     const course = await api('/api/sign');
     courseTitleEl.textContent = course.title;
-    courseMetaEl.textContent = `${course.room} · ${formatTimeRange(course.startsAt, course.endsAt)}`;
+    courseMetaEl.textContent = `${course.room} · ${formatSchedule(course.startsAt, course.endsAt)}`;
     courseInfoEl.hidden = false;
 
     if (course.alreadySigned) {
