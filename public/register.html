@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Créer mon compte - Émargement</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page-center">
+  <main class="card">
+    <h1>Créer mon compte</h1>
+    <p class="subtitle">Pour les étudiants, à faire une seule fois.</p>
+
+    <form id="register-form">
+      <label for="first-name">Prénom</label>
+      <input type="text" id="first-name" name="firstName" autocomplete="given-name" maxlength="100" required>
+
+      <label for="last-name">Nom</label>
+      <input type="text" id="last-name" name="lastName" autocomplete="family-name" maxlength="100" required>
+
+      <label for="email">Adresse email</label>
+      <input type="email" id="email" name="email" autocomplete="email" maxlength="255" required>
+
+      <label for="password">Mot de passe (8 caractères minimum)</label>
+      <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
+
+      <label for="group-id">Classe</label>
+      <!-- Les classes viennent de la base : voir register.js -->
+      <select id="group-id" name="groupId" required>
+        <option value="">Choisir une classe…</option>
+      </select>
+
+      <p id="register-error" class="form-error" role="alert" hidden></p>
+
+      <button type="submit">Créer mon compte</button>
+    </form>
+
+    <p class="card-link">Déjà un compte ? <a href="/">Se connecter</a></p>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>
