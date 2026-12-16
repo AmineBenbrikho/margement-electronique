@@ -24,7 +24,8 @@ Le blocage commence **après la signature**, pas après le scan. Un étudiant qu
 ## Ce qui existe déjà
 
 - `requireStudent` et `req.session.userId` (fonctionnalité 1)
-- `req.session.scan = { courseId, expiresAt }` (fonctionnalité 4)
+- `req.session.scan = { courseId, expiresAt }` (fonctionnalité 4). `expiresAt` est en millisecondes, comme `Date.now()`
+- `formatSchedule(startsAt, endsAt)` dans `public/js/format.js` (fonctionnalité 4)
 - `public/sign.html` : page minimale à compléter
 
 ## Fichiers
@@ -71,7 +72,7 @@ Vérifications du `POST`, dans cet ordre :
 - Après validation : « Présence enregistrée ». La zone de signature et les boutons disparaissent.
 - Déjà signé (`?error=already-signed`, `alreadySigned` ou code 409) : alerte bien visible dans la page, « Vous avez déjà signé votre présence. », sans zone de signature.
 - Sans scan : « Scannez le QR code affiché par votre formateur. »
-- Avec `?error=expired` : « Ce QR code a expiré. Scannez-le à nouveau. »
+- Avec `?error=expired` : « Ce QR code a expiré. Scannez-le à nouveau. » À afficher même si l'étudiant n'est pas connecté, sans le renvoyer vers la connexion.
 
 ## Ne pas faire
 

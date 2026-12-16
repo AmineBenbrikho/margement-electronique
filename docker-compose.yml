@@ -30,6 +30,10 @@ services:
       TEST_DATABASE_URL: postgres://${POSTGRES_USER:-emargement}:${POSTGRES_PASSWORD:-emargement}@db:5432/emargement_test
       # Clé qui signe le cookie de connexion. À changer dans .env pour une mise en ligne.
       SESSION_SECRET: ${SESSION_SECRET:-cle-de-developpement}
+      # Clé qui rend le QR code impossible à deviner. À changer aussi pour une mise en ligne.
+      QR_SECRET: ${QR_SECRET:-cle-qr-de-developpement}
+      # Adresse écrite dans le QR code. Pour scanner avec un téléphone : voir le README.
+      BASE_URL: ${BASE_URL:-http://localhost:3000}
       SEED_DEMO: "true"
     ports:
       - "3000:3000"

@@ -62,9 +62,9 @@ Scanner intégré à l'application, géolocalisation, liste des présents, enreg
 
 ## C'est fini quand
 
-- [ ] La salle est affichée
-- [ ] Deux cours ont deux QR codes différents
-- [ ] Le QR code change toutes les 30 secondes
-- [ ] Un vrai téléphone qui le scanne arrive sur la connexion ou la signature
-- [ ] Un lien vieux de plus d'une minute est refusé
-- [ ] Un formateur ne peut pas ouvrir le cours d'un autre
+- [x] La salle est affichée
+- [x] Deux cours ont deux QR codes différents
+- [x] Le QR code change toutes les 30 secondes
+- [x] Un vrai téléphone qui le scanne arrive sur la connexion ou la signature
+- [x] Un lien vieux de plus d'une minute est refusé
+- [x] Un formateur ne peut pas ouvrir le cours d'un autre
