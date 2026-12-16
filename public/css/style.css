@@ -301,3 +301,68 @@ select:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Page de signature (étudiant) --- */
+.sign-card {
+  max-width: 440px;
+}
+
+.sign-course {
+  margin-top: 16px;
+}
+
+.sign-course-title {
+  font-size: 1.25rem;
+}
+
+.sign-course-meta {
+  margin: 4px 0 16px;
+}
+
+.sign-message {
+  margin: 16px 0;
+  padding: 14px;
+  font-weight: 600;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sign-message.is-success {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.sign-message.is-error {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+#signature-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.sign-actions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.sign-actions button {
+  margin-top: 0;
+}
+
+.sign-logout {
+  width: 100%;
+  margin-top: 20px;
+}
