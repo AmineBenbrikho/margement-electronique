@@ -3,17 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Signer ma présence - Émargement</title>
+  <title>Signer ma présence - Émargement IPSSI</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="page-center">
-  <main class="card">
+  <main class="card sign-card">
     <h1 id="welcome">Bonjour</h1>
-    <p class="subtitle">Scannez le QR code affiché par votre formateur.</p>
-    <button type="button" id="logout-btn">Se déconnecter</button>
+
+    <!-- Informations du cours scanné -->
+    <section id="course-info" class="sign-course" hidden>
+      <h2 id="course-title" class="sign-course-title"></h2>
+      <p id="course-meta" class="subtitle sign-course-meta"></p>
+    </section>
+
+    <!-- Message d'état : sans scan, expiré, déjà signé ou présence enregistrée -->
+    <p id="sign-status" class="sign-message" role="alert" hidden></p>
+
+    <!-- Zone de signature au doigt -->
+    <section id="signature-area" hidden>
+      <label for="signature-canvas">Signez au doigt dans le cadre</label>
+      <canvas id="signature-canvas" width="350" height="180"></canvas>
+
+      <p id="sign-error" class="form-error" role="alert" hidden></p>
+
+      <div class="sign-actions">
+        <button type="button" id="clear-btn" class="btn-secondary">Effacer</button>
+        <button type="button" id="validate-btn">Valider ma présence</button>
+      </div>
+    </section>
+
+    <button type="button" id="logout-btn" class="btn-secondary sign-logout">Se déconnecter</button>
   </main>
 
   <script src="/js/api.js"></script>
+  <script src="/js/format.js"></script>
   <script src="/js/logout.js"></script>
   <script src="/js/sign.js"></script>
 </body>
