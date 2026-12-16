@@ -1,0 +1,102 @@
+const express = require('express');
+const { pool } = require('../db');
+
+const router = express.Router();
+
+// Convertit une ligne SQL en objet JSON camelCase pour la page.
+function toPublicCourse(row) {
+  return {
+    id: row.id,
+    title: row.title,
+    room: row.room,
+    groupName: row.group_name,
+    startsAt: row.starts_at,
+    endsAt: row.ends_at,
+  };
+}
+
+// Vérifie qu'une valeur représente un identifiant entier positif.
+function parsePositiveInt(value) {
+  const num = Number(value);
+  return Number.isInteger(num) && num > 0 ? num : null;
+}
+
+// Liste uniquement les cours du formateur connecté, le plus récent en premier.
+router.get('/', async (req, res) => {
+  const { rows } = await pool.query(
+    `SELECT c.id, c.title, r.name AS room, g.name AS group_name, c.starts_at, c.ends_at
+     FROM courses c
+     JOIN rooms r ON r.id = c.room_id
+     JOIN groups g ON g.id = c.group_id
+     WHERE c.trainer_id = $1
+     ORDER BY c.starts_at DESC, c.id DESC`,
+    [req.session.userId]
+  );
+
+  res.json(rows.map(toPublicCourse));
+});
+
+// Crée un nouveau cours pour le formateur connecté.
+router.post('/', async (req, res) => {
+  const { title, roomId, groupId, startsAt, endsAt } = req.body ?? {};
+
+  if (typeof title !== 'string' || title.trim().length === 0) {
+    return res.status(400).json({ error: 'Saisissez un titre pour le cours.' });
+  }
+  const cleanTitle = title.trim();
+  if (cleanTitle.length > 200) {
+    return res.status(400).json({ error: 'Le titre ne doit pas dépasser 200 caractères.' });
+  }
+
+  const parsedRoomId = parsePositiveInt(roomId);
+  if (!parsedRoomId) {
+    return res.status(400).json({ error: 'Choisissez une salle valide.' });
+  }
+
+  const parsedGroupId = parsePositiveInt(groupId);
+  if (!parsedGroupId) {
+    return res.status(400).json({ error: 'Choisissez une classe valide.' });
+  }
+
+  if (typeof startsAt !== 'string' || typeof endsAt !== 'string') {
+    return res.status(400).json({ error: 'Saisissez une date et des heures valides.' });
+  }
+  const startDate = new Date(startsAt);
+  const endDate = new Date(endsAt);
+  if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) {
+    return res.status(400).json({ error: 'Saisissez une date et des heures valides.' });
+  }
+  if (endDate <= startDate) {
+    return res.status(400).json({ error: "L'heure de fin doit être après l'heure de début." });
+  }
+
+  const roomResult = await pool.query('SELECT id, name FROM rooms WHERE id = $1', [parsedRoomId]);
+  if (!roomResult.rows[0]) {
+    return res.status(400).json({ error: 'Salle introuvable. Choisissez une salle dans la liste.' });
+  }
+
+  const groupResult = await pool.query('SELECT id, name FROM groups WHERE id = $1', [parsedGroupId]);
+  if (!groupResult.rows[0]) {
+    return res.status(400).json({ error: 'Classe introuvable. Choisissez une classe dans la liste.' });
+  }
+
+  // trainer_id vient toujours de la session, jamais du corps de la requête.
+  const { rows } = await pool.query(
+    `INSERT INTO courses (title, trainer_id, group_id, room_id, starts_at, ends_at)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     RETURNING id, title, starts_at, ends_at`,
+    [cleanTitle, req.session.userId, parsedGroupId, parsedRoomId, startDate.toISOString(), endDate.toISOString()]
+  );
+
+  const created = rows[0];
+  res.status(201).json({
+    id: created.id,
+    title: created.title,
+    room: roomResult.rows[0].name,
+    groupName: groupResult.rows[0].name,
+    startsAt: created.starts_at,
+    endsAt: created.ends_at,
+  });
+});
+
+module.exports = router;

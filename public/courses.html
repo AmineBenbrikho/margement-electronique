@@ -3,20 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mes cours - Émargement</title>
+  <title>Mes cours - Émargement IPSSI</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <!-- Barre du haut : identité du formateur et déconnexion -->
+  <!-- En-tête commun du formateur -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-brand">
-        <span class="brand-name">Émargement</span>
-        <span class="badge-role">Formateur</span>
+        <span class="brand-name">Émargement IPSSI</span>
       </div>
       <div class="topbar-user">
-        <span class="user-name">Claire Martin</span>
-        <!-- Deviendra actif quand l'authentification sera codée. -->
+        <span id="trainer-name" class="user-name"></span>
         <button type="button" id="logout-btn" class="btn-secondary">Se déconnecter</button>
       </div>
     </div>
@@ -31,16 +29,16 @@
 
         <form id="course-form">
           <label for="title">Titre du cours</label>
-          <input type="text" id="title" name="title" maxlength="200" placeholder="Ex. HTML / CSS — Bases" required>
+          <input type="text" id="title" name="title" maxlength="200" placeholder="Ex. Architecture Web" required>
 
-          <label for="room">Salle</label>
-          <input type="text" id="room" name="room" maxlength="50" placeholder="Ex. Salle 204" required>
+          <label for="room-id">Salle</label>
+          <select id="room-id" name="roomId" required>
+            <option value="">Choisir une salle…</option>
+          </select>
 
           <label for="group-id">Classe</label>
           <select id="group-id" name="groupId" required>
             <option value="">Choisir une classe…</option>
-            <option value="1">Développement web</option>
-            <option value="2">Design graphique</option>
           </select>
 
           <label for="date">Date</label>
@@ -57,45 +55,27 @@
             </div>
           </div>
 
-          <p id="form-error" class="form-error" hidden></p>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <p id="form-success" class="form-success" role="status" hidden></p>
 
-          <!-- Passera en type="submit" quand js/courses.js sera codé. -->
-          <button type="button" id="create-course-btn">Créer le cours</button>
+          <button type="submit">Créer le cours</button>
         </form>
       </section>
 
-      <!-- Liste des cours du formateur -->
+      <!-- Liste des cours du formateur connecté -->
       <section class="card card-wide">
         <h2>Mes cours</h2>
-        <p class="subtitle">Sélectionnez un cours pour afficher son QR code et les présences.</p>
+        <p class="subtitle">Ouvrez un cours pour afficher son QR code et suivre les présences.</p>
 
-        <!-- Affiché quand le formateur n'a encore aucun cours -->
+        <p id="courses-error" class="form-error" role="alert" hidden></p>
         <p id="empty-courses" class="empty-state" hidden>Aucun cours pour le moment. Créez votre premier cours.</p>
-
-        <!-- Exemples visuels statiques (remplacés plus tard par GET /api/courses) -->
-        <ul id="courses-list" class="courses-list">
-          <li class="course-item">
-            <div class="course-info">
-              <strong class="course-title">HTML / CSS — Bases</strong>
-              <p class="course-meta">Salle 204 · Développement web</p>
-              <p class="course-meta">15/12/2026 · 09:00 – 12:30</p>
-            </div>
-            <!-- Redirigera vers /course.html?id=<id> à l'étape 4. -->
-            <button type="button" class="btn-secondary">Ouvrir</button>
-          </li>
-
-          <li class="course-item">
-            <div class="course-info">
-              <strong class="course-title">Maquettage Figma</strong>
-              <p class="course-meta">Salle 108 · Design graphique</p>
-              <p class="course-meta">15/12/2026 · 14:00 – 17:00</p>
-            </div>
-            <!-- Redirigera vers /course.html?id=<id> à l'étape 4. -->
-            <button type="button" class="btn-secondary">Ouvrir</button>
-          </li>
-        </ul>
+        <ul id="courses-list" class="courses-list"></ul>
       </section>
     </div>
   </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/logout.js"></script>
+  <script src="/js/courses.js"></script>
 </body>
 </html>
