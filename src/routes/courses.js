@@ -1,7 +1,16 @@
 const express = require('express');
+const QRCode = require('qrcode');
 const { pool } = require('../db');
+const { createToken, secondsBeforeNextToken } = require('../qrToken');
 
 const router = express.Router();
+
+// Un cours avec le nom de sa salle et de sa classe.
+const SELECT_COURSE = `
+  SELECT c.id, c.title, r.name AS room, g.name AS group_name, c.starts_at, c.ends_at
+  FROM courses c
+  JOIN rooms r ON r.id = c.room_id
+  JOIN groups g ON g.id = c.group_id`;
 
 // Convertit une ligne SQL en objet JSON camelCase pour la page.
 function toPublicCourse(row) {
@@ -24,10 +33,7 @@ function parsePositiveInt(value) {
 // Liste uniquement les cours du formateur connecté, le plus récent en premier.
 router.get('/', async (req, res) => {
   const { rows } = await pool.query(
-    `SELECT c.id, c.title, r.name AS room, g.name AS group_name, c.starts_at, c.ends_at
-     FROM courses c
-     JOIN rooms r ON r.id = c.room_id
-     JOIN groups g ON g.id = c.group_id
+    `${SELECT_COURSE}
      WHERE c.trainer_id = $1
      ORDER BY c.starts_at DESC, c.id DESC`,
     [req.session.userId]
@@ -97,6 +103,36 @@ router.post('/', async (req, res) => {
     startsAt: created.starts_at,
     endsAt: created.ends_at,
   });
+});
+
+// Cherche un cours du formateur connecté. Le cours d'un autre formateur est « introuvable ».
+async function findCourse(req) {
+  const courseId = parsePositiveInt(req.params.id);
+  const { rows } = await pool.query(`${SELECT_COURSE} WHERE c.id = $1 AND c.trainer_id = $2`, [
+    courseId,
+    req.session.userId,
+  ]);
+  return rows[0];
+}
+
+router.get('/:id', async (req, res) => {
+  const course = await findCourse(req);
+  if (!course) {
+    return res.status(404).json({ error: 'Cours introuvable.' });
+  }
+  res.json(toPublicCourse(course));
+});
+
+// Le QR code du moment, sous forme d'image. Rien n'est enregistré : il est recalculé à chaque fois.
+router.get('/:id/qr', async (req, res) => {
+  const course = await findCourse(req);
+  if (!course) {
+    return res.status(404).json({ error: 'Cours introuvable.' });
+  }
+
+  const url = `${process.env.BASE_URL}/scan/${course.id}/${createToken(course.id)}`;
+  const image = await QRCode.toDataURL(url, { width: 800, margin: 2 });
+  res.json({ image, expiresIn: secondsBeforeNextToken() });
 });
 
 module.exports = router;

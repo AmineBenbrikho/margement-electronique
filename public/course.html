@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR code du cours - Émargement IPSSI</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="brand-name">Émargement IPSSI</span>
+      </div>
+      <div class="topbar-user">
+        <button type="button" id="logout-btn" class="btn-secondary">Se déconnecter</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <p><a href="/courses.html">Retour à mes cours</a></p>
+
+    <p id="course-error" class="form-error" role="alert" hidden></p>
+
+    <section id="course" class="card card-wide course-qr" hidden>
+      <p id="course-room" class="course-room"></p>
+      <h1 id="course-title"></h1>
+      <p id="course-details" class="subtitle"></p>
+
+      <img id="qr-image" class="qr-image" alt="QR code à scanner pour signer sa présence">
+
+      <p class="qr-help">Scannez avec l'appareil photo de votre téléphone pour signer votre présence.</p>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/logout.js"></script>
+  <script src="/js/format.js"></script>
+  <script src="/js/course.js"></script>
+</body>
+</html>

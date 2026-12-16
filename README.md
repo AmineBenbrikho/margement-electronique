@@ -2,7 +2,7 @@
 
 Application d'émargement pour un centre de formation. Le formateur crée un cours et affiche un QR code ; les étudiants le scannent et signent leur présence.
 
-> Projet en cours : pour l'instant, l'environnement Docker, la base de données et la page de connexion (visuelle) sont en place.
+> Projet en cours : connexion, inscription, cours et QR code sont en place. La signature et le suivi des présences arrivent ensuite.
 
 ## Lancer le projet
 
@@ -22,6 +22,20 @@ Comptes de démo (mot de passe `demo1234`) :
 | Étudiant | `lina@demo.fr`, `hugo@demo.fr`, `sarah@demo.fr`, `tom@demo.fr` |
 
 Accès à la base avec DBeaver, pgAdmin ou une extension VS Code : hôte `localhost`, port `5433`, et `emargement` comme base, utilisateur et mot de passe.
+
+## Scanner avec un téléphone
+
+Sur un téléphone, `localhost` désigne le téléphone lui-même : le QR code doit donc contenir l'adresse IP du PC.
+
+1. Connecter le PC et le téléphone au **même réseau Wi-Fi**.
+2. Trouver l'adresse IPv4 de la carte Wi-Fi du PC : `ipconfig` sous Windows, `ifconfig` sous Mac.
+3. Créer un fichier `.env` à la racine, avec cette adresse :
+   ```
+   BASE_URL=http://192.168.1.20:3000
+   ```
+4. Relancer : `docker compose up --build`
+
+Vérifier d'abord que cette adresse s'ouvre dans le navigateur du téléphone. Sinon, le pare-feu du PC ou le Wi-Fi bloque : essayer avec un partage de connexion.
 
 ## Commandes utiles
 
