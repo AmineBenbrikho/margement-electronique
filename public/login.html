@@ -18,9 +18,13 @@
       <label for="password">Mot de passe</label>
       <input type="password" id="password" name="password" autocomplete="current-password" required>
 
-      <!-- Étape 2 : passera en type="submit" quand la connexion sera codée. -->
-      <button type="button">Se connecter</button>
+      <p id="login-error" class="form-error" role="alert" hidden></p>
+
+      <button type="submit">Se connecter</button>
     </form>
   </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
 </body>
 </html>

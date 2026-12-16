@@ -61,6 +61,12 @@ label {
   font-weight: 600;
 }
 
+.form-error {
+  margin: 0 0 12px;
+  color: var(--error);
+  font-weight: 600;
+}
+
 /* 16px minimum : en dessous, l'iPhone zoome quand on touche un champ */
 input {
   width: 100%;
@@ -88,6 +94,11 @@ button {
 
 button:hover {
   background: var(--primary-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 input:focus-visible,

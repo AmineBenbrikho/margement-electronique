@@ -61,7 +61,7 @@ docker compose up --build
 - Si la liste est vide : « Aucun cours pour le moment. Créez votre premier cours. »
 - Après création, le cours apparaît dans la liste sans recharger la page.
 - Si le serveur répond 401 ou 403, retour à `/`.
-- « Se déconnecter » appelle `POST /api/logout`, puis retourne à `/`. Le nom du formateur vient de `GET /api/me`.
+- « Se déconnecter » : inclure `/js/api.js` puis `/js/logout.js`, qui font déjà le travail pour le bouton `id="logout-btn"`. Le nom du formateur vient de `GET /api/me`.
 
 ## Ne pas faire
 

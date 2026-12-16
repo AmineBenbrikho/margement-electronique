@@ -5,8 +5,9 @@ Mémoire du projet pour l'assistant IA et pour l'équipe. Chargé automatiquemen
 
 ## Où on en est
 
-- **Étape en cours** : 1 (socle), codée, à relire et à committer par l'équipe
-- **Prochaine action** : étape 2, les comptes
+- **Fait** : socle, données IPSSI, connexion (fiche 1, branche `fonctionnalité-connexion`, à relire et fusionner)
+- **En cours** : page des cours (fiche 3, branche `page-gestion-des-cours-formateurs`)
+- **Prochaine action** : inscription (fiche 2)
 
 ## Le sujet
 
@@ -79,7 +80,7 @@ Le détail de chaque fonctionnalité (tables, fichiers, adresses, limites) est d
 
 - [x] **0. Mémoire** : ce fichier et `CLAUDE.md`
 - [x] **1. Socle** : Docker, Express, 5 tables, données de démo, page de connexion (visuelle), README
-- [ ] **2. Comptes** : inscription, connexion, déconnexion, protection par rôle
+- [ ] **2. Comptes** : connexion, déconnexion et protection par rôle (fait) ; inscription (à faire)
 - [ ] **3. Cours** : création et liste des cours du formateur
 - [ ] **4. QR code** : jeton tournant, affichage en grand, vérification au scan
 - [ ] **5. Signature** : signature au doigt, contrôles, enregistrement
