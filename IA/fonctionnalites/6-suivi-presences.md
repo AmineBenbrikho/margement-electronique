@@ -55,7 +55,7 @@ WebSocket ou Socket.IO, cocher un étudiant à la main, notifications, statistiq
 
 ## C'est fini quand
 
-- [ ] Un étudiant signe et son nom passe à « Présent » sans recharger
-- [ ] Le compteur est juste
-- [ ] Seuls les étudiants de la classe du cours apparaissent
-- [ ] Après un redémarrage du serveur, la page se reconnecte toute seule
+- [x] Un étudiant signe et son nom passe à « Présent » sans recharger
+- [x] Le compteur est juste
+- [x] Seuls les étudiants de la classe du cours apparaissent
+- [x] Après un redémarrage du serveur, la page se reconnecte toute seule

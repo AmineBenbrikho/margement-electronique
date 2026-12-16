@@ -5,10 +5,9 @@ Mémoire du projet pour l'assistant IA et pour l'équipe. Chargé automatiquemen
 
 ## Où on en est
 
-- **Fait** : socle, données IPSSI, connexion (fiche 1), inscription (fiche 2), page des cours (fiche 3)
-- **À relire et fusionner** : QR code et scan (fiche 4, branche `fonctionnalité-qr-code`), essayé avec un vrai téléphone
-- **En cours** : signature (fiche 5, branche `fonctionnalité-signature`)
-- **Ensuite** : suivi en direct (fiche 6)
+- **Fait** : socle, données IPSSI, connexion (fiche 1), inscription (2), page des cours (3), QR code et scan (4), signature (5)
+- **À relire et fusionner** : suivi en direct (fiche 6, branche `fonctionnalité-suivi`)
+- **Ensuite** : export CSV (fiche 7, réutiliser `findAttendances` de `src/routes/courses.js`), mise en ligne, finitions, tests
 
 ## Le sujet
 
@@ -84,8 +83,8 @@ Le détail de chaque fonctionnalité (tables, fichiers, adresses, limites) est d
 - [x] **2. Comptes** : inscription, connexion, déconnexion, protection par rôle
 - [x] **3. Cours** : création et liste des cours du formateur
 - [x] **4. QR code** : jeton tournant, affichage en grand, vérification au scan
-- [ ] **5. Signature** : signature au doigt, contrôles, enregistrement
-- [ ] **6. Suivi en direct** : présents / absents, SSE, export CSV
+- [x] **5. Signature** : signature au doigt, contrôles, enregistrement
+- [ ] **6. Suivi en direct** : présents / absents et SSE (fait) ; export CSV (à faire)
 - [ ] **7. Finition** : mobile, messages d'erreur, README final
 - [ ] **8. Tests** (obligatoires et notés) : écrire les cas ci-dessous, puis démo et mise en ligne (bonus)
 
@@ -99,6 +98,8 @@ Le détail de chaque fonctionnalité (tables, fichiers, adresses, limites) est d
 
 ## Bon à savoir
 
+- À faire aux finitions : ajouter `pool.on('error', ...)` dans `src/db.js`. Sans lui, l'application s'arrête si la base redémarre.
+- Téléphone bloqué par le Wi-Fi de l'école : activer le point d'accès sans fil du PC et mettre `BASE_URL=http://192.168.137.1:3000` dans `.env`.
 - La table `rooms` a été ajoutée après coup : sur une ancienne base, faire `docker compose down -v` une fois (efface les données locales).
 - Base accessible depuis le PC sur `localhost:5433` (5432 était déjà pris) ; base, utilisateur et mot de passe : `emargement`. Entre conteneurs, c'est toujours `db:5432`.
 - `schema.sql` ne modifie pas une table existante : après un changement de colonne, faire `docker compose down -v` (efface les données).

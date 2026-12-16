@@ -1,6 +1,7 @@
 const express = require('express');
 const QRCode = require('qrcode');
 const { pool } = require('../db');
+const { subscribe } = require('../events');
 const { createToken, secondsBeforeNextToken } = require('../qrToken');
 
 const router = express.Router();
@@ -133,6 +134,43 @@ router.get('/:id/qr', async (req, res) => {
   const url = `${process.env.BASE_URL}/scan/${course.id}/${createToken(course.id)}`;
   const image = await QRCode.toDataURL(url, { width: 800, margin: 2 });
   res.json({ image, expiresIn: secondsBeforeNextToken() });
+});
+
+// Tous les étudiants de la classe du cours. LEFT JOIN garde aussi ceux qui n'ont pas signé :
+// leur signedAt est vide, ce sont les absents.
+async function findAttendances(courseId) {
+  const { rows } = await pool.query(
+    `SELECT u.id, u.first_name, u.last_name, a.signed_at
+     FROM courses c
+     JOIN users u ON u.group_id = c.group_id AND u.role = 'student'
+     LEFT JOIN attendances a ON a.course_id = c.id AND a.student_id = u.id
+     WHERE c.id = $1
+     ORDER BY LOWER(u.last_name), LOWER(u.first_name)`,
+    [courseId]
+  );
+  return rows.map((row) => ({
+    studentId: row.id,
+    firstName: row.first_name,
+    lastName: row.last_name,
+    signedAt: row.signed_at,
+  }));
+}
+
+router.get('/:id/attendances', async (req, res) => {
+  const course = await findCourse(req);
+  if (!course) {
+    return res.status(404).json({ error: 'Cours introuvable.' });
+  }
+  res.json(await findAttendances(course.id));
+});
+
+// Temps réel : la connexion reste ouverte, et le serveur prévient la page à chaque signature.
+router.get('/:id/events', async (req, res) => {
+  const course = await findCourse(req);
+  if (!course) {
+    return res.status(404).json({ error: 'Cours introuvable.' });
+  }
+  subscribe(course.id, res);
 });
 
 module.exports = router;

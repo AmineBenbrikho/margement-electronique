@@ -23,15 +23,24 @@
 
     <p id="course-error" class="form-error" role="alert" hidden></p>
 
-    <section id="course" class="card card-wide course-qr" hidden>
-      <p id="course-room" class="course-room"></p>
-      <h1 id="course-title"></h1>
-      <p id="course-details" class="subtitle"></p>
+    <div id="course" class="course-layout" hidden>
+      <section class="card card-wide course-qr">
+        <p id="course-room" class="course-room"></p>
+        <h1 id="course-title"></h1>
+        <p id="course-details" class="subtitle"></p>
 
-      <img id="qr-image" class="qr-image" alt="QR code à scanner pour signer sa présence">
+        <img id="qr-image" class="qr-image" alt="QR code à scanner pour signer sa présence">
 
-      <p class="qr-help">Scannez avec l'appareil photo de votre téléphone pour signer votre présence.</p>
-    </section>
+        <p class="qr-help">Scannez avec l'appareil photo de votre téléphone pour signer votre présence.</p>
+      </section>
+
+      <!-- Liste mise à jour en direct : voir course.js -->
+      <section class="card card-wide">
+        <h2>Présences</h2>
+        <p id="attendance-count" class="attendance-count" role="status"></p>
+        <ul id="attendance-list" class="attendance-list"></ul>
+      </section>
+    </div>
   </main>
 
   <script src="/js/api.js"></script>
