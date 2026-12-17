@@ -2,7 +2,7 @@
 
 Application d'émargement pour un centre de formation. Le formateur crée un cours et affiche un QR code ; les étudiants le scannent et signent leur présence.
 
-> Projet en cours : connexion, inscription, cours et QR code sont en place. La signature et le suivi des présences arrivent ensuite.
+> Projet en cours : connexion, inscription, cours, QR code, signature et suivi en direct sont en place. L'export CSV arrive ensuite.
 
 ## Lancer le projet
 
@@ -36,6 +36,21 @@ Sur un téléphone, `localhost` désigne le téléphone lui-même : le QR code d
 4. Relancer : `docker compose up --build`
 
 Vérifier d'abord que cette adresse s'ouvre dans le navigateur du téléphone. Sinon, le pare-feu du PC ou le Wi-Fi bloque : essayer avec un partage de connexion.
+
+## Mise en ligne
+
+L'application est prévue pour [Render](https://render.com) : une base PostgreSQL et un service web construit avec le `Dockerfile`, à partir de la branche `main`. `docker-compose.yml` ne sert qu'en local.
+
+Variables à saisir dans Render, jamais dans le code :
+
+| Variable | Valeur |
+|---|---|
+| `DATABASE_URL` | l'adresse interne de la base (Internal Database URL) |
+| `SESSION_SECRET` et `QR_SECRET` | deux clés différentes, générées au hasard |
+| `BASE_URL` | l'adresse `https` du site, sans `/` à la fin |
+| `SEED_DEMO` | `true` |
+| `DEMO_PASSWORD` | le mot de passe des comptes de démo en ligne, différent de `demo1234` |
+| `NODE_ENV` | `production` : cache le détail des erreurs aux visiteurs |
 
 ## Commandes utiles
 
