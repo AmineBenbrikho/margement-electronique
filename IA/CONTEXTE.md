@@ -6,8 +6,9 @@ Mémoire du projet pour l'assistant IA et pour l'équipe. Chargé automatiquemen
 ## Où on en est
 
 - **Fait** : socle, données IPSSI, connexion (fiche 1), inscription (2), page des cours (3), QR code et scan (4), signature (5), suivi en direct (6)
-- **En cours** : mise en ligne sur Render (branche `mise-en-ligne`)
-- **Ensuite** : export CSV (fiche 7, réutiliser `findAttendances` de `src/routes/courses.js`), finitions, tests
+- **En ligne** sur Render : chaque fusion ou push sur `main` redéploie le site
+- **Ensuite** : tests (étape 8), puis préparation de l'oral
+- **Abandonné** : export CSV (fiche 7), décision de l'équipe
 
 ## Le sujet
 
@@ -84,7 +85,7 @@ Le détail de chaque fonctionnalité (tables, fichiers, adresses, limites) est d
 - [x] **3. Cours** : création et liste des cours du formateur
 - [x] **4. QR code** : jeton tournant, affichage en grand, vérification au scan
 - [x] **5. Signature** : signature au doigt, contrôles, enregistrement
-- [ ] **6. Suivi en direct** : présents / absents et SSE (fait) ; export CSV (à faire)
+- [x] **6. Suivi en direct** : présents / absents et SSE
 - [ ] **7. Finition** : mobile, messages d'erreur, README final
 - [ ] **8. Tests** (obligatoires et notés) : écrire les cas ci-dessous, puis démo et mise en ligne (bonus)
 

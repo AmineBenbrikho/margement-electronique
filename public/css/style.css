@@ -3,7 +3,6 @@
   /* Thème inspiré du site de l'IPSSI */
   --primary: #150ed2;
   --primary-dark: #0f0a9c;
-  --accent: #bbff34; /* seulement sur fond bleu ou sombre */
   --text: #0a121f;
   --text-light: #5a6275;
   --background: #f1f0ff;
@@ -251,16 +250,6 @@ select:focus-visible {
 .brand-name {
   font-weight: 700;
   font-size: 1.1rem;
-}
-
-.badge-role {
-  padding: 2px 10px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--primary);
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: 999px;
 }
 
 .user-name {

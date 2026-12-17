@@ -2,8 +2,6 @@
 
 Application d'émargement pour un centre de formation. Le formateur crée un cours et affiche un QR code ; les étudiants le scannent et signent leur présence.
 
-> Projet en cours : connexion, inscription, cours, QR code, signature et suivi en direct sont en place. L'export CSV arrive ensuite.
-
 ## Lancer le projet
 
 Prérequis : [Docker Desktop](https://www.docker.com/products/docker-desktop/) démarré.
@@ -93,6 +91,6 @@ IA/CONTEXTE.md    suivi du projet et des décisions
 
 ## Travailler ensemble
 
-1. Une branche par fonctionnalité : `git checkout -b feature/connexion`
+1. Une branche par fonctionnalité : `git checkout -b fonctionnalité-connexion`
 2. Des petits commits au message clair : `feat: ...`, `fix: ...`, `test: ...`, `docs: ...`
 3. Une pull request relue par l'autre membre avant la fusion.

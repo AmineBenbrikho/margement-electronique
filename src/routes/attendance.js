@@ -4,19 +4,22 @@ const { notifyCourse } = require('../events');
 
 const router = express.Router();
 const PNG_PREFIX = 'data:image/png;base64,';
+const NO_SCAN = 'Scannez le QR code affiché par votre formateur.';
+const SCAN_EXPIRED = 'Ce QR code a expiré. Scannez-le à nouveau.';
 
 // Vérifie que req.session.scan existe, contient un id valide et n'est pas expiré.
+// Sinon, renvoie le message à afficher à l'étudiant.
 function getScanState(scan) {
   if (!scan || typeof scan !== 'object') {
-    return { valid: false, reason: 'missing' };
+    return { valid: false, error: NO_SCAN };
   }
   const courseId = Number(scan.courseId);
   const expiresAt = Number(scan.expiresAt);
   if (!Number.isInteger(courseId) || courseId <= 0 || !Number.isFinite(expiresAt)) {
-    return { valid: false, reason: 'missing' };
+    return { valid: false, error: NO_SCAN };
   }
   if (Date.now() > expiresAt) {
-    return { valid: false, reason: 'expired' };
+    return { valid: false, error: SCAN_EXPIRED };
   }
   return { valid: true, courseId };
 }
@@ -25,11 +28,7 @@ function getScanState(scan) {
 router.get('/', async (req, res) => {
   const scan = getScanState(req.session.scan);
   if (!scan.valid) {
-    const message =
-      scan.reason === 'expired'
-        ? 'Ce QR code a expiré. Scannez-le à nouveau.'
-        : 'Scannez le QR code affiché par votre formateur.';
-    return res.status(404).json({ error: message });
+    return res.status(404).json({ error: scan.error });
   }
 
   const courseResult = await pool.query(
@@ -64,11 +63,7 @@ router.post('/', async (req, res) => {
   // 1. Scan absent ou expiré.
   const scan = getScanState(req.session.scan);
   if (!scan.valid) {
-    const message =
-      scan.reason === 'expired'
-        ? 'Ce QR code a expiré. Scannez-le à nouveau.'
-        : 'Scannez le QR code affiché par votre formateur.';
-    return res.status(403).json({ error: message });
+    return res.status(403).json({ error: scan.error });
   }
 
   const courseResult = await pool.query(

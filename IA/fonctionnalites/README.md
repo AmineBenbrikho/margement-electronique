@@ -11,7 +11,7 @@ Un fichier par fonctionnalité : ce qu'il faut faire, avec quelles tables, et **
 | [4-page-qr-code.md](4-page-qr-code.md) | Formateur | 3 |
 | [5-page-signature.md](5-page-signature.md) | Étudiant | 4 |
 | [6-suivi-presences.md](6-suivi-presences.md) | Formateur | 5 |
-| [7-export-csv.md](7-export-csv.md) | Formateur | 6 |
+| [7-export-csv.md](7-export-csv.md) | Formateur | **Abandonné**, ne pas coder |
 
 Les fonctionnalités 2 et 3 peuvent se faire en même temps, dès que la 1 est fusionnée dans `main`.
 

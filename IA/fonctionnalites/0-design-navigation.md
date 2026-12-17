@@ -14,7 +14,6 @@ Relevées sur le site de l'école. Elles sont déjà dans `public/css/style.css`
 |---|---|---|
 | `--primary` | `#150ED2` bleu IPSSI | Boutons, liens |
 | `--primary-dark` | `#0F0A9C` bleu foncé | Survol des boutons |
-| `--accent` | `#BBFF34` vert citron IPSSI | Petites touches, **seulement sur fond bleu ou sombre** |
 | `--text` | `#0A121F` bleu nuit | Texte, en-tête |
 | `--text-light` | `#5A6275` gris bleu | Texte secondaire |
 | `--background` | `#F1F0FF` lavande très clair | Fond de page |
