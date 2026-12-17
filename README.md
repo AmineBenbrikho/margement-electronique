@@ -39,7 +39,7 @@ Accès à la base avec DBeaver, pgAdmin ou une extension VS Code : hôte `localh
 
 Sur un téléphone, `localhost` désigne le téléphone lui-même : le QR code doit donc contenir l'adresse IP du PC.
 
-1. Connecter le PC et le téléphone au **même réseau Wi-Fi**.
+1. Connecter le PC et le téléphone pas obligatoirement au même réseau wifi .
 2. Trouver l'adresse IPv4 de la carte Wi-Fi du PC : `ipconfig` sous Windows, `ifconfig` sous Mac.
 3. Créer un fichier `.env` à la racine, avec cette adresse :
    ```
