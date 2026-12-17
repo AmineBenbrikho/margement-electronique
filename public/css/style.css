@@ -39,6 +39,35 @@ h1 {
   padding: 16px;
 }
 
+/* Photo en fond de toutes les pages, sous un voile sombre. Elle reste fixe quand on défile. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgb(10 18 31 / 45%), rgb(10 18 31 / 45%)),
+    url("/images/classroom.jpg") center / cover no-repeat;
+}
+
+/* La page de connexion a sa propre photo */
+.login-page::before {
+  background:
+    linear-gradient(rgb(10 18 31 / 45%), rgb(10 18 31 / 45%)),
+    url("/images/login.jpg") center / cover no-repeat;
+}
+
+/* Textes posés directement sur la photo */
+.page-container > p a {
+  color: var(--surface);
+}
+
+.page-container > .form-error {
+  padding: 14px;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
 .card {
   width: 100%;
   max-width: 400px;
