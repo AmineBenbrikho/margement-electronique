@@ -1,7 +1,8 @@
 const bcrypt = require('bcryptjs');
 const { pool } = require('./db');
 
-const DEMO_PASSWORD = 'demo1234';
+// En ligne, le mot de passe vient des réglages de l'hébergeur : celui-ci est public sur GitHub.
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD || 'demo1234';
 
 const GROUPS = [
   'Prépa Informatique - 1re année',

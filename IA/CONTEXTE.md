@@ -5,9 +5,9 @@ Mémoire du projet pour l'assistant IA et pour l'équipe. Chargé automatiquemen
 
 ## Où on en est
 
-- **Fait** : socle, données IPSSI, connexion (fiche 1), inscription (2), page des cours (3), QR code et scan (4), signature (5)
-- **À relire et fusionner** : suivi en direct (fiche 6, branche `fonctionnalité-suivi`)
-- **Ensuite** : export CSV (fiche 7, réutiliser `findAttendances` de `src/routes/courses.js`), mise en ligne, finitions, tests
+- **Fait** : socle, données IPSSI, connexion (fiche 1), inscription (2), page des cours (3), QR code et scan (4), signature (5), suivi en direct (6)
+- **En cours** : mise en ligne sur Render (branche `mise-en-ligne`)
+- **Ensuite** : export CSV (fiche 7, réutiliser `findAttendances` de `src/routes/courses.js`), finitions, tests
 
 ## Le sujet
 
@@ -98,7 +98,9 @@ Le détail de chaque fonctionnalité (tables, fichiers, adresses, limites) est d
 
 ## Bon à savoir
 
-- À faire aux finitions : ajouter `pool.on('error', ...)` dans `src/db.js`. Sans lui, l'application s'arrête si la base redémarre.
+- Mise en ligne : Render (service web Docker + PostgreSQL, gratuits), branche `main`. Variables listées dans le README. Les clés et mots de passe sont uniquement dans Render.
+- La base gratuite de Render expire 30 jours après sa création (créée le 17/12/2026).
+- `DEMO_PASSWORD` ne sert qu'à la création des comptes : le changer ensuite ne modifie pas les comptes existants.
 - Téléphone bloqué par le Wi-Fi de l'école : activer le point d'accès sans fil du PC et mettre `BASE_URL=http://192.168.137.1:3000` dans `.env`.
 - La table `rooms` a été ajoutée après coup : sur une ancienne base, faire `docker compose down -v` une fois (efface les données locales).
 - Base accessible depuis le PC sur `localhost:5433` (5432 était déjà pris) ; base, utilisateur et mot de passe : `emargement`. Entre conteneurs, c'est toujours `db:5432`.

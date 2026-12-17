@@ -10,6 +10,10 @@ const { requireTrainer, requireStudent } = require('./middleware');
 // L'application est séparée de server.js : les tests l'utilisent sans ouvrir de port.
 const app = express();
 
+// En ligne, l'hébergeur reçoit le https et nous le transmet en http. Cette ligne fait confiance
+// à son en-tête : le cookie de connexion est alors envoyé uniquement en https.
+app.set('trust proxy', 1);
+
 app.use(express.json());
 
 // Garde la personne connectée grâce à un cookie signé : s'il est modifié, il est refusé.
