@@ -2,6 +2,8 @@
 
 Application d'émargement pour un centre de formation. Le formateur crée un cours et affiche un QR code ; les étudiants le scannent et signent leur présence.
 
+**[Lire la réflexion du projet (PDF)](R%C3%A9flexion.pdf)** : le problème, nos choix, les protections contre la fraude et les technologies.
+
 ## Essayer en ligne
 
 **https://margement-electronique-r4rg.onrender.com/**
