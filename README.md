@@ -2,6 +2,23 @@
 
 Application d'émargement pour un centre de formation. Le formateur crée un cours et affiche un QR code ; les étudiants le scannent et signent leur présence.
 
+## Essayer en ligne
+
+**https://margement-electronique-r4rg.onrender.com/**
+
+Le premier chargement peut prendre environ une minute : l'hébergement gratuit met le site en veille quand personne ne l'utilise.
+
+Mot de passe de tous les comptes de démo en ligne : `formateur1234`
+
+| Rôle | Email |
+|---|---|
+| Formateur | `formateur@demo.fr`, `karim@demo.fr`, `sophie@demo.fr`, `nicolas@demo.fr` |
+| Étudiant | `lina@demo.fr`, `hugo@demo.fr`, `sarah@demo.fr`, `tom@demo.fr` |
+
+1. Sur un ordinateur, se connecter comme formateur et créer un cours qui a lieu maintenant, pour la classe « Bachelor Développeur Fullstack & DevOps ».
+2. Ouvrir le cours et scanner le QR code avec un téléphone.
+3. Se connecter avec `lina@demo.fr` et signer : la présence s'affiche aussitôt sur l'ordinateur.
+
 ## Lancer le projet
 
 Prérequis : [Docker Desktop](https://www.docker.com/products/docker-desktop/) démarré.
@@ -12,12 +29,7 @@ docker compose up --build
 
 L'application est sur http://localhost:3000.
 
-Comptes de démo (mot de passe `demo1234`) :
-
-| Rôle | Email |
-|---|---|
-| Formateur | `formateur@demo.fr`, `karim@demo.fr`, `sophie@demo.fr`, `nicolas@demo.fr` |
-| Étudiant | `lina@demo.fr`, `hugo@demo.fr`, `sarah@demo.fr`, `tom@demo.fr` |
+Les comptes de démo sont les mêmes qu'en ligne, mais leur mot de passe est `demo1234`.
 
 Accès à la base avec DBeaver, pgAdmin ou une extension VS Code : hôte `localhost`, port `5433`, et `emargement` comme base, utilisateur et mot de passe.
 
